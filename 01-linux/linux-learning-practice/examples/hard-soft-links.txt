@@ -1,0 +1,23 @@
+cat > hard-soft-links.txt << 'EOF'
+# Hard Link vs Soft Link Example
+
+## Commands used:
+ln original.txt hardlink.txt
+ln -s original.txt softlink.txt
+
+## Key Differences:
+Hard Link:
+- Points to the same inode
+- Shares the same data
+- Still works even if original is deleted
+- Cannot cross different filesystems
+
+Soft Link (Symbolic Link):
+- Points to the path of the original file
+- Has a different inode
+- Becomes broken if original is deleted
+- Can point across filesystems
+
+## How to check:
+ls -li
+EOF
